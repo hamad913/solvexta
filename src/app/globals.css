@@ -1,0 +1,14 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory text-charcoal font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-heading text-navy; letter-spacing: -0.02em; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-cobalt; outline-style: solid; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 md:px-8; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[.14em] text-slate; }
+  .card { @apply rounded-xl border border-line bg-white shadow-card; }
+  .input { @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] text-charcoal placeholder:text-muted focus:border-cobalt; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
