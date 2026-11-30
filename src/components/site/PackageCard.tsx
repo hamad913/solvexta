@@ -11,12 +11,12 @@ export function PackageCard({ pkg, serviceSlug }: { pkg: PackageView; serviceSlu
       {pkg.description && <p className="mt-1 text-sm text-slate">{pkg.description}</p>}
       <div className="mt-5">
         {pkg.price ? (<p className="flex items-baseline gap-1.5 font-heading text-[2rem] font-semibold tracking-tight text-navy transition-all">
-          {pkg.price.formatted}<span className="text-sm font-medium text-slate">{pkg.billing === "monthly" ? "/ month" : "one-time"}</span></p>)
+          {pkg.price.formatted}<span className="text-sm font-medium text-slate">{pkg.billing === "monthly" ? "/ month" : "one-time payment"}</span></p>)
           : <p className="font-heading text-2xl font-semibold text-navy">Custom quote</p>}
       </div>
       <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate">
-        {pkg.deliveryTime && <div><dt className="inline font-semibold">Delivery: </dt><dd className="inline">{pkg.deliveryTime}</dd></div>}
-        {pkg.revisionLimit !== null && <div><dt className="inline font-semibold">Revisions: </dt><dd className="inline">{pkg.revisionLimit}</dd></div>}
+        {pkg.deliveryTime && <div><dt className="inline font-semibold">Estimated delivery: </dt><dd className="inline">{pkg.deliveryTime}</dd></div>}
+        {pkg.revisionLimit !== null && <div><dt className="inline font-semibold">{serviceSlug === "website-development" || serviceSlug === "ui-ux-design" ? "Revision rounds: " : "Revisions: "}</dt><dd className="inline">{pkg.revisionLimit}{serviceSlug === "social-media-management" ? " per content item" : serviceSlug === "video-editing" ? " per video" : ""}</dd></div>}
       </dl>
       {pkg.features.length > 0 && <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm">
         {pkg.features.map((f) => <li key={f} className="flex gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden />{f}</li>)}</ul>}

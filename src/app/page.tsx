@@ -57,7 +57,7 @@ export default async function Home() {
         {PROCESS.map((p, i) => <li key={p.n} className="relative"><Reveal delay={i * 0.08}><span className="relative z-10 grid h-6 w-6 place-items-center rounded-full bg-cobalt text-[10px] font-bold text-white">{i + 1}</span>
           <h3 className="mt-5 text-lg font-semibold">{p.n} {p.t}</h3><p className="mt-1.5 text-sm text-slate">{p.d}</p></Reveal></li>)}</ol></div></section>
 
-    {preview && <section className="wrap py-24"><Reveal><SectionHead label="Pricing" title="Professional services. Clear pricing." text="Monthly social media management packages shown in your currency. Every other service has its own packages." /></Reveal>
+    {preview && <section className="wrap py-24"><Reveal><SectionHead label="Pricing" title="Professional services. Clear pricing." text="Explore the three Social Media Management packages, shown in your selected currency." /></Reveal>
       <div className="mt-14 grid gap-6 md:grid-cols-3">{preview.packages.map((p) => <PackageCard key={p.id} pkg={p} serviceSlug={preview.slug} />)}</div>
       <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-xl bg-softblue p-6 sm:flex-row sm:items-center"><p className="font-medium text-navy">Looking for something different? Let&apos;s create a package around your needs.</p><Btn href="/get-a-quote">Request a Custom Quote</Btn></div></section>}
 

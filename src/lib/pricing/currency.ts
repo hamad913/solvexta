@@ -1,5 +1,6 @@
 export const CURRENCIES = ["USD", "AED"] as const;
 export type Currency = (typeof CURRENCIES)[number];
+export const DEFAULT_CURRENCY: Currency = "AED";
 export const CURRENCY_COOKIE = "svx_currency";
 const GCC = new Set(["AE", "SA", "QA", "KW", "BH", "OM"]); // GCC (incl. UAE) -> AED, everything else -> USD
 export const isCurrency = (v: unknown): v is Currency => v === "USD" || v === "AED";

@@ -1,6 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { CURRENCY_COOKIE, countryFromHeaders, currencyForCountry } from "@/lib/pricing/currency";
+import { CURRENCY_COOKIE, DEFAULT_CURRENCY } from "@/lib/pricing/currency";
 
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req });
@@ -25,9 +25,8 @@ export async function middleware(req: NextRequest) {
     const url = req.nextUrl.clone(); url.pathname = "/login"; url.searchParams.set("next", path);
     return NextResponse.redirect(url);
   }
-  // Geolocation only sets the initial default; the visitor's own choice always wins.
   if (!req.cookies.get(CURRENCY_COOKIE)) {
-    res.cookies.set(CURRENCY_COOKIE, currencyForCountry(countryFromHeaders(req.headers)), {
+    res.cookies.set(CURRENCY_COOKIE, DEFAULT_CURRENCY, {
       httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365, path: "/",
     });
   }
