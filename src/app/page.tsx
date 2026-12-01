@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe2, Layers3, Workflow } from "lucide-react";
 import { Btn, SectionHead } from "@/components/ui/Btn";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroShowcase } from "@/components/ui/HeroShowcase";
@@ -16,7 +16,12 @@ export default async function Home() {
   const [catalogue, work, testimonials, faqs] = await Promise.all([getCatalogue(currency), getPortfolio(3), getTestimonials(), getFaqs()]);
   const price = (slug: string) => catalogue.find((s) => s.slug === slug)?.startingPrice?.formatted ?? null;
   const preview = catalogue.find((s) => s.slug === "social-media-management");
-  const strip = [SINCE_YEAR ? `Digital projects since ${SINCE_YEAR}` : null, "Six core service categories", "International client focus", "End-to-end project support"].filter(Boolean) as string[];
+  const strip = [
+    ...(SINCE_YEAR ? [{ title: `Projects since ${SINCE_YEAR}`, text: "Built through real client work", icon: Workflow }] : []),
+    { title: "Six core services", text: "One team across every discipline", icon: Layers3 },
+    { title: "International focus", text: "Supporting clients across markets", icon: Globe2 },
+    { title: "End-to-end support", text: "From first idea to final delivery", icon: Workflow },
+  ];
 
   return (<>
     <section className="wrap grid items-center gap-12 pb-20 pt-10 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
@@ -30,8 +35,23 @@ export default async function Home() {
       <HeroShowcase />
     </section>
 
-    <section aria-label="At a glance" className="border-y border-line bg-white/60"><div className="wrap grid grid-cols-2 gap-px md:grid-cols-4">
-      {strip.map((t) => <p key={t} className="px-2 py-5 text-center text-sm font-medium text-navy md:border-l md:border-line first:md:border-l-0">{t}</p>)}</div></section>
+    <section aria-label="At a glance" className="border-y border-line bg-white">
+      <div className="wrap py-3 md:py-4">
+        <div className={`grid divide-y divide-line md:divide-x md:divide-y-0 ${strip.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
+          {strip.map(({ title, text, icon: Icon }) => (
+            <div key={title} className="flex items-center gap-3 px-2 py-3 md:px-5 md:py-4 lg:px-7">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-cobalt/15 bg-softblue text-cobalt">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-navy">{title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
 
     <section className="wrap py-24"><Reveal><SectionHead label="What we do" title="Everything you need to move forward." text="One creative partner for the digital work that matters." /></Reveal>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{SERVICES.map((s, i) => <Reveal key={s.slug} delay={i * 0.05}><ServiceCard meta={s} startingPrice={price(s.slug)} /></Reveal>)}</div></section>

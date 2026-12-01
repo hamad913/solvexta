@@ -2,12 +2,16 @@
 import { useState } from "react";
 import { PackageCard } from "./PackageCard";
 import type { ServiceView } from "@/lib/pricing/catalogue";
-import { serviceMeta } from "@/lib/site";
+import { SERVICES, serviceMeta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Info } from "lucide-react";
-const TABS = [["all", "All Services"], ["cv-resume-writing", "Resume"], ["social-media-management", "Social Media"], ["website-development", "Websites"], ["video-editing", "Video Editing"], ["digital-marketing", "Marketing"], ["ui-ux-design", "UI/UX"]];
+const TABS = [["all", "All Services"], ...SERVICES.map((service) => [service.slug, service.name])] as [string, string][];
 export function PricingBrowser({ services }: { services: ServiceView[] }) {
-  const [tab, setTab] = useState("all"); const list = services.filter((s) => tab === "all" || s.slug === tab);
+  const [tab, setTab] = useState("all");
+  const priority = new Map<string, number>(SERVICES.map((service, index) => [service.slug, index]));
+  const list = services
+    .filter((service) => tab === "all" || service.slug === tab)
+    .sort((a, b) => (priority.get(a.slug) ?? 999) - (priority.get(b.slug) ?? 999));
   return (<>
     <div role="tablist" aria-label="Filter by service" className="flex flex-wrap gap-2">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
       className={cn("rounded-full border px-4 py-1.5 text-[13px] font-medium transition", tab === k ? "border-navy bg-navy text-white" : "border-line bg-white text-slate hover:border-cobalt hover:text-cobalt")}>{l}</button>)}</div>

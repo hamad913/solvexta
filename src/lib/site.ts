@@ -10,7 +10,7 @@ export type ServiceSlug = "cv-resume-writing" | "social-media-management" | "web
 export type ServiceMeta = { slug: ServiceSlug; number: string; name: string; tab: string; icon: LucideIcon; short: string; headline: string;
   overview: string; benefits: string[]; highlights: string[]; addons: string[]; notes: string[]; fields: FieldDef[] };
 
-export const SERVICES: ServiceMeta[] = [
+const ALL_SERVICES: ServiceMeta[] = [
   { slug: "cv-resume-writing", number: "01", name: "CV & Resume Writing", tab: "CV & Career", icon: FileText,
     short: "ATS-friendly resumes, tailored cover letters and LinkedIn optimization.",
     headline: "Your next opportunity starts with a stronger first impression.",
@@ -60,6 +60,21 @@ export const SERVICES: ServiceMeta[] = [
     highlights: ["3, 8 or 15-screen packages", "Wireframes and high-fidelity UI", "Interactive prototype in UI Complete", "Figma delivery"],
     addons: [], notes: ["Additional screens and complex design requirements must be quoted separately."], fields: [{ key: "productType", label: "What are we designing?", placeholder: "Mobile app, dashboard, website…" }, { key: "screens", label: "Approximate number of screens" }] },
 ];
+
+const SERVICE_PRIORITY: ServiceSlug[] = [
+  "digital-marketing",
+  "website-development",
+  "social-media-management",
+  "video-editing",
+  "ui-ux-design",
+  "cv-resume-writing",
+];
+
+export const SERVICES: ServiceMeta[] = SERVICE_PRIORITY.map((slug, index) => {
+  const service = ALL_SERVICES.find((item) => item.slug === slug);
+  if (!service) throw new Error(`Missing service configuration: ${slug}`);
+  return { ...service, number: String(index + 1).padStart(2, "0") };
+});
 export const SERVICE_IMAGE_URLS: Record<ServiceSlug, string> = {
   "cv-resume-writing": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80",
   "social-media-management": "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=1200&q=80",

@@ -89,7 +89,7 @@ export function HeroShowcase() {
         </motion.article>
       </AnimatePresence>
 
-      <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-white/10 pt-3" aria-label="Choose a service">
+      <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-3 sm:grid-cols-3" aria-label="Choose a service">
         {SERVICES.map((service, index) => {
           const ServiceIcon = service.icon;
           const selected = index === activeIndex;
