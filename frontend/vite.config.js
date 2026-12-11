@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import handlebars from 'vite-plugin-handlebars';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 import { existsSync, readdirSync } from 'node:fs';
 
 const pagesDirectory = resolve(import.meta.dirname, 'src/pages');
@@ -14,10 +14,12 @@ function findPages(directory) {
 }
 
 const pageInputs = Object.fromEntries(
-  findPages(pagesDirectory).map((pagePath) => [
-    pagePath.replace(pagesDirectory + '\\', '').replace(/\.html$/, '').replace(/\\/g, '-'),
-    pagePath,
-  ]),
+  findPages(pagesDirectory).map((pagePath) => {
+    const entryName = relative(pagesDirectory, pagePath)
+      .replace(/\.html$/, '')
+      .replace(/\\/g, '/');
+    return [entryName, pagePath];
+  }),
 );
 const knownPages = new Set(findPages(pagesDirectory));
 
