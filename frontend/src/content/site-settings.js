@@ -1,0 +1,27 @@
+export const siteSettings = Object.freeze({
+  companyName: 'SOLVEXTA',
+  tagline: 'Built to solve.',
+  headline: 'We turn business challenges into intelligent digital solutions.',
+  headlineEmphasis: 'intelligent digital solutions',
+  supportingText: 'From AI automation and custom chatbots to websites and product design, Solvexta helps businesses save time, serve customers faster, and build better digital experiences.',
+  markets: ['Saudi Arabia', 'United Arab Emirates', 'United States', 'International'],
+  timeZone: 'Asia/Riyadh',
+  timeLabel: 'Saudi Arabia time',
+  facts: [
+    { value: '4', label: 'focused services', counter: true },
+    { value: 'International', label: 'project reach' },
+    { value: 'Direct', label: 'founder coordination' },
+    { value: 'Custom', label: 'project quotations' },
+  ],
+  founderName: 'Muhammad Hamad Qamar',
+  founderRole: 'Founder, SOLVEXTA',
+  founderSummary: 'Focused on requirements, scoping, clear communication, and delivery coordination. SOLVEXTA is built around practical solutions and a direct working relationship.',
+  founderInitials: 'MQ',
+  copyrightLabel: 'All rights reserved.',
+  emailPlaceholder: 'hello@solvexta.com',
+  phoneNumbers: [
+    { country: 'KSA', number: '+966561193786', href: 'tel:+966561193786' },
+    { country: 'Pakistan', number: '+923019788120', href: 'tel:+923019788120' },
+  ],
+  socialLinks: [],
+});

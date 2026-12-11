@@ -1,0 +1,31 @@
+// Main entry point that initializes independent page features.
+import '../styles/main.css';
+import { initHomeContent } from './modules/home-content.js';
+import { initNavigation } from './modules/navigation.js';
+import { initProjectEnquiryForm } from './modules/project-enquiry-form.js';
+import { initContactForm } from './modules/contact-form.js';
+import { initWorkFilter } from './modules/work-filter.js';
+import { initChatbotWidget } from './modules/chatbot-widget.js';
+import { initServicePage } from './modules/service-page.js';
+import { initSolutionsTabs } from './modules/solutions-tabs.js';
+import { initQuickEnquiry } from './modules/quick-enquiry.js';
+import { initLiveLocalTime } from './modules/live-local-time.js';
+import { initScrollReveal } from './modules/scroll-reveal.js';
+import { initCounters } from './modules/counter.js';
+import { initStandaloneHome } from './modules/standalone-home.js';
+import { initInsightsPage } from './modules/insights-page.js';
+
+initNavigation();
+initHomeContent();
+initProjectEnquiryForm();
+initContactForm();
+initWorkFilter();
+initChatbotWidget();
+initServicePage();
+initSolutionsTabs();
+initQuickEnquiry();
+initLiveLocalTime();
+initCounters();
+initScrollReveal();
+initStandaloneHome();
+initInsightsPage();

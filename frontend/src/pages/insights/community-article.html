@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {{> head-meta}}
+  <title>Community Article | SOLVEXTA</title>
+  <meta name="description" content="An article shared by the SOLVEXTA community.">
+  <meta name="robots" content="noindex,follow">
+</head>
+<body>
+  {{> header}}
+  <main id="main-content" data-community-article>
+    <article class="editorial-article section">
+      <div class="container">
+        <a class="editorial-article__back" href="/insights/">← Back to Insights</a>
+        <p class="insights-status" data-community-article-status aria-live="polite">Loading article…</p>
+        <header class="editorial-article__header">
+          <p class="eyebrow" data-community-article-category></p>
+          <h1 data-community-article-title></h1>
+          <p class="editorial-article__dek" data-community-article-summary></p>
+          <div class="editorial-article__meta">
+            <span data-community-article-author></span>
+            <time data-community-article-date></time>
+          </div>
+        </header>
+        <div class="editorial-article__body" data-community-article-content></div>
+      </div>
+    </article>
+  </main>
+  {{> footer}}
+  <script type="module" src="/src/scripts/main.js"></script>
+</body>
+</html>

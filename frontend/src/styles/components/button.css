@@ -1,0 +1,8 @@
+.button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 0.45rem; padding-inline: 1.25rem; font-weight: 700; transition: 180ms ease; cursor: pointer; }
+.button--primary { background: var(--color-blue); color: var(--color-white); }
+.button--primary:hover { background: var(--color-blue-dark); transform: translateY(-2px); }
+.button--secondary { border-color: var(--color-navy); background: transparent; color: var(--color-navy); }
+.button--secondary:hover { background: var(--color-navy); color: var(--color-white); }
+.button--light { background: var(--color-white); color: var(--color-navy); }
+.button--light:hover { background: #eaf0ff; transform: translateY(-2px); }
+:focus-visible { outline: 3px solid #78a2ff; outline-offset: 3px; }

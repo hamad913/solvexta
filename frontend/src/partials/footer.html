@@ -1,0 +1,28 @@
+<footer class="footer" id="contact">
+  <div class="container footer__grid">
+    <div><p class="footer__brand">solvexta</p><p>Intelligent digital solutions for growing businesses.</p><p class="footer__founder">Muhammad Hamad Qamar, Founder</p></div>
+    <div><p class="footer__title">Services</p><ul data-footer-services></ul></div>
+    <div><p class="footer__title">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/#work">Work</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+    <div><p class="footer__title">Contact</p><ul data-footer-phones></ul></div>
+  </div>
+  <div class="container footer__legal"><span>&copy; <span data-year></span> SOLVEXTA</span><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms</a></div>
+  <p class="footer__wordmark" aria-hidden="true">solvexta</p>
+</footer>
+<dialog class="call-dialog" data-call-dialog aria-labelledby="call-dialog-title">
+  <button class="call-dialog__close" type="button" data-call-close aria-label="Close call request">×</button>
+  <div class="call-dialog__intro">
+    <p class="eyebrow">A quick conversation</p>
+    <h2 id="call-dialog-title">Let’s talk about what you’re building.</h2>
+    <p>Select a preferred date and time. We’ll confirm availability with you by email.</p>
+  </div>
+  <div class="call-dialog__picker">
+    <div class="call-dialog__month"><button type="button" data-call-prev aria-label="Previous dates">‹</button><strong data-call-month></strong><button type="button" data-call-next aria-label="Next dates">›</button></div>
+    <div class="call-dialog__dates" role="group" aria-label="Choose a preferred date" data-call-dates></div>
+    <p class="call-dialog__zone">Times shown in Pakistan Standard Time (PKT, UTC+5)</p>
+    <div class="call-dialog__times" role="group" aria-label="Choose a preferred time" data-call-times></div>
+  </div>
+  <div class="call-dialog__footer">
+    <p data-call-status aria-live="polite">This is a preferred-time request, not a confirmed booking.</p>
+    <button class="button button--primary" type="button" data-call-continue disabled>Continue to your details<span class="button__arrow" aria-hidden="true"></span></button>
+  </div>
+</dialog>

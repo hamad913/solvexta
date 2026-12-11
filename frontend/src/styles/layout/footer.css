@@ -1,0 +1,9 @@
+.site-footer { background: #071729; color: #d7e1ef; padding-block: clamp(4rem, 8vw, 7rem) 1.5rem; }
+.brand--footer { color: white; }
+.site-footer h2 { color: white; font-size: 1rem; letter-spacing: 0; }
+.site-footer__grid { display: grid; gap: 2rem; }
+.site-footer__grid div { display: grid; align-content: start; gap: 0.5rem; }
+.site-footer__grid a:not(.brand) { color: #d7e1ef; transition: color 160ms ease; }
+.site-footer__grid a:not(.brand):hover { color: white; }
+.site-footer__bottom { margin-block-start: 3rem; padding-block-start: 1.5rem; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: var(--text-xs); }
+@media (min-width: 768px) { .site-footer__grid { grid-template-columns: 1.6fr repeat(3, 1fr); } }

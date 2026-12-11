@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {{> head-meta}}
+  <title>Insights | SOLVEXTA</title>
+  <meta name="description" content="Practical perspectives on automation, innovation, and thoughtful digital experiences.">
+  <link rel="canonical" href="https://solvexta.com/insights/">
+</head>
+<body>
+  {{> header}}
+  <main id="main-content">
+    <section class="hero insights-hero">
+      <div class="container insights-hero__inner">
+        <p class="eyebrow">SOLVEXTA / Insights</p>
+        <h1>Ideas for building what’s next.</h1>
+        <p>Clear perspectives on automation, digital products, and the details that make technology work better for people.</p>
+      </div>
+    </section>
+
+    <section class="section insights-library" aria-labelledby="insights-featured-title">
+      <div class="container">
+        <div class="insights-section-heading">
+          <div>
+            <p class="eyebrow">Field notes</p>
+            <h2 id="insights-featured-title">Featured insights</h2>
+          </div>
+          <p>Thoughtful guidance for practical technology decisions.</p>
+        </div>
+        <div class="insights-grid" data-insights-preview></div>
+      </div>
+    </section>
+
+    <section class="section community-insights" aria-labelledby="community-insights-title">
+      <div class="container">
+        <div class="insights-section-heading">
+          <div>
+            <p class="eyebrow">From the community</p>
+            <h2 id="community-insights-title">Ideas worth sharing.</h2>
+          </div>
+          <p>Articles from our readers, published after editorial review.</p>
+        </div>
+        <p class="insights-status" data-community-articles-status aria-live="polite">Loading community articles…</p>
+        <div class="insights-grid insights-grid--community" data-community-articles></div>
+      </div>
+    </section>
+
+    <section class="section article-submit-section" aria-labelledby="article-submit-title">
+      <div class="container article-submit-layout">
+        <div class="article-submit-intro">
+          <p class="eyebrow">Contribute</p>
+          <h2 id="article-submit-title">Have a perspective to share?</h2>
+          <p>We welcome practical, original writing about technology, automation, digital experiences, and building better businesses.</p>
+          <p>Every submission is reviewed by our team before publication. We’ll only publish your article after it has been approved.</p>
+        </div>
+        <form class="article-submit-form" data-article-submission-form>
+          <div class="article-form-grid">
+            <div class="article-form-field">
+              <label for="article-author-name">Your name</label>
+              <input id="article-author-name" name="authorName" autocomplete="name" minlength="2" maxlength="80" required>
+            </div>
+            <div class="article-form-field">
+              <label for="article-author-email">Email address</label>
+              <input id="article-author-email" name="authorEmail" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="article-form-field article-form-field--full">
+              <label for="article-title">Article title</label>
+              <input id="article-title" name="title" minlength="10" maxlength="140" required>
+            </div>
+            <div class="article-form-field article-form-field--full">
+              <label for="article-summary">Short summary</label>
+              <textarea id="article-summary" name="summary" rows="3" minlength="50" maxlength="320" required></textarea>
+              <span class="article-form-hint">50–320 characters. This will appear with your published article.</span>
+            </div>
+            <div class="article-form-field article-form-field--full">
+              <label for="article-body">Your article</label>
+              <textarea id="article-body" name="body" rows="9" minlength="300" maxlength="12000" required></textarea>
+              <span class="article-form-hint">300–12,000 characters. Separate paragraphs with a blank line.</span>
+            </div>
+            <div class="article-form-field article-form-field--trap" aria-hidden="true">
+              <label for="article-website">Website</label>
+              <input id="article-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="article-consent article-form-field--full">
+              <input type="checkbox" name="publicationConsent" required>
+              <span>I confirm this is my original work and give SOLVEXTA permission to review it for possible publication.</span>
+            </label>
+          </div>
+          <div class="article-form-actions">
+            <button class="button button--primary" type="submit">Submit for review <span aria-hidden="true">↗</span></button>
+            <p class="article-submit-status" data-submission-status aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  {{> footer}}
+  <script type="module" src="/src/scripts/main.js"></script>
+</body>
+</html>
