@@ -2,6 +2,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import { resolve } from 'node:path';
 import { env } from './config/env.js';
 import { publicApiLimiter } from './middleware/rate-limiter.js';
 import { errorHandler } from './middleware/error-handler.js';
@@ -23,4 +24,5 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/articles', articleRoutes);
 app.use('/api/chatbot', chatbotRoutes);
 app.use('/api/admin', adminRoutes);
+app.use(express.static(resolve(import.meta.dirname, '../../frontend/dist'), { extensions: ['html'] }));
 app.use(errorHandler);
