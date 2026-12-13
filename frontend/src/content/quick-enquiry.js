@@ -19,12 +19,12 @@ export const quickEnquirySettings = Object.freeze({
   ],
   labels: {
     currency: 'Currency',
-    somethingElse: 'Tell us briefly what you have in mind',
+    somethingElse: 'Tell me briefly what you have in mind',
     somethingElsePlaceholder: 'A sentence about what you need',
   },
   messages: {
     chooseService: 'Choose a service or select Something else.',
-    describeOther: 'Add a short description so we know what you need.',
+    describeOther: 'Add a short description so I understand what you need.',
     saveUnavailable: 'This browser could not carry your selections forward. Please continue to the project form and choose your services there.',
   },
 });

@@ -3,7 +3,7 @@ import { services } from './services.js';
 export const navigationItems = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services/' },
-  { label: 'Our Work', href: '/work/' },
+  { label: 'Work', href: '/work/' },
   { label: 'About', href: '/about.html' },
   { label: 'Insights', href: '/insights/' },
   { label: 'Contact', href: '/contact.html' },
@@ -14,7 +14,7 @@ export const navigationSettings = Object.freeze({
   quoteLabel: 'Get a quote',
   servicesLabel: 'Services',
   companyLabel: 'Company',
-  workLabel: 'Our Work',
+  workLabel: 'Work',
   insightsLabel: 'Insights',
   contactLabel: 'Contact',
   privacyLabel: 'Privacy Policy',

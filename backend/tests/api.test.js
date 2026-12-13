@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { app } from '../src/app.js';
+import { env } from '../src/config/env.js';
 import { articleSubmissionSchema } from '../../shared/schemas/article-submission.schema.js';
 
 async function startServer() {
@@ -16,6 +17,18 @@ test('health endpoint returns ok', async () => {
   const response = await fetch(`http://127.0.0.1:${address.port}/api/health`);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { status: 'ok' });
+  await new Promise((resolve) => server.close(resolve));
+});
+
+test('content security policy allows the configured Supabase origin', async () => {
+  const server = await startServer();
+  const address = server.address();
+  const response = await fetch(`http://127.0.0.1:${address.port}/api/health`);
+  const policy = response.headers.get('content-security-policy');
+  const connectDirective = policy.split(';').map((directive) => directive.trim()).find((directive) => directive.startsWith('connect-src '));
+  assert.ok(connectDirective.includes("'self'"));
+  if (env.supabaseUrl) assert.ok(connectDirective.includes(new URL(env.supabaseUrl).origin));
+  assert.ok(!connectDirective.includes('*'));
   await new Promise((resolve) => server.close(resolve));
 });
 

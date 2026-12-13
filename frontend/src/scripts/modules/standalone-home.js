@@ -265,7 +265,7 @@ function initBookingDialog() {
       }));
     } catch (error) {
       window.console.error('Unable to save call preference for the project form.', error);
-      $('[data-call-status]', dialog).textContent = 'We could not save your preferred time. Please try again.';
+      $('[data-call-status]', dialog).textContent = 'Your preferred time could not be saved. Please try again.';
       return;
     }
     dialog.close();
@@ -278,7 +278,7 @@ function initBookingDialog() {
 function initProjectStrip() {
   const track = $('[data-marquee-track]');
   if (!track) return;
-  const card = (project) => `<li class="strip-card"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.name} gig cover artwork" loading="lazy"></div><p>${project.name} · ${project.kind}</p></li>`;
+  const card = (project) => `<li class="strip-card"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.imageAlt}" loading="lazy"></div><p>${project.name} · ${project.kind}</p></li>`;
   const cards = workProjects.map(card).join('');
   track.innerHTML = cards + cards;
   $$('[data-hue]', track).forEach((element) => element.style.setProperty('--hue', element.dataset.hue));
@@ -293,7 +293,7 @@ function initWorkGallery() {
   const emptyMessage = $('[data-work-empty]');
   filters.innerHTML = [{ id: 'all', name: 'All' }, ...services].map((service) => `<button class="chip" type="button" data-filter="${service.id}" aria-pressed="${service.id === 'all'}">${service.name}</button>`).join('');
   list.innerHTML = workProjects.map((project) => `<li class="work-card" data-services="${project.serviceIds.join(' ')}">
-    <a class="work-card__link" href="/work/${project.slug}.html"><div class="work-card__media"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.name} gig cover artwork" loading="lazy"></div></div>
+    <a class="work-card__link" href="/work/${project.slug}.html"><div class="work-card__media"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.imageAlt}" loading="lazy"></div></div>
     <div><h3 class="work-card__title">${project.name}</h3><div class="work-card__tags"><span class="tag">${project.kind}</span>${project.serviceIds.map((id) => `<span class="tag">${serviceById[id].name}</span>`).join('')}</div></div></a></li>`).join('');
   $$('[data-hue]', list).forEach((element) => element.style.setProperty('--hue', element.dataset.hue));
   const cards = $$('.work-card', list);
@@ -341,10 +341,10 @@ function initSolutionTabs() {
   if (!tabList || !panelList) return;
   tabList.innerHTML = solutionGroups.map((group, index) => `<button class="solutions__tab" type="button" role="tab" id="solution-tab-${index}" aria-controls="solution-panel-${index}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}"><span class="solutions__step">${String(index + 1).padStart(2, '0')}</span><span>${group.title}</span></button>`).join('');
   const visualFor = (index, label) => {
-    if (index === 1) return `<div class="solution-chat" aria-hidden="true"><div class="solution-chat__head"><span class="solution-chat__avatar">S</span><div><strong>SOLVEXTA Assistant</strong><small>Typically replies instantly</small></div></div><div class="solution-chat__messages"><p class="is-user">Can you help me qualify a new lead?</p><p>Yes. I can collect the project details and route qualified enquiries to your team.</p><p class="is-user">What information do you need?</p></div><div class="solution-chat__input">Type a message <span>Send</span></div><b>${label}</b></div>`;
-    if (index === 2) return `<div class="solution-product" aria-hidden="true"><div class="solution-product__sidebar"><span></span><span></span><span></span><span></span></div><div class="solution-product__canvas"><div class="solution-product__bar"><i></i><i></i><i></i></div><strong>Analytics overview</strong><div class="solution-product__cards"><span><small>Visitors</small><b>24.8k</b></span><span><small>Conversion</small><b>8.4%</b></span></div><div class="solution-product__chart"><i></i><i></i><i></i><i></i><i></i></div></div><b>${label}</b></div>`;
-    if (index === 3) return `<div class="solution-site" aria-hidden="true"><div class="solution-site__window"><div class="solution-site__nav"><strong>brand.</strong><span>Work&nbsp;&nbsp; Studio&nbsp;&nbsp; Contact</span></div><div class="solution-site__hero"><div><small>Digital studio</small><strong>Better products,<br>made clearly.</strong><span>View our work</span></div><img src="/images/examples/website.jpg" alt="" loading="lazy"></div></div><b>${label}</b></div>`;
-    return `<div class="solution-automation" aria-hidden="true"><div class="solution-automation__flow"><span><i>+</i><b>New enquiry</b></span><em></em><span class="is-ai"><i>AI</i><b>Qualify</b></span><em></em><span><i>✓</i><b>Team notified</b></span></div><div class="solution-automation__log"><small>Latest activity</small><p><i></i><span><b>Lead qualified</b><small>Completed just now</small></span></p><p><i></i><span><b>CRM updated</b><small>Completed just now</small></span></p></div><b>${label}</b></div>`;
+    if (index === 1) return `<div class="solution-chat" aria-hidden="true"><div class="solution-chat__head"><span class="solution-chat__avatar">S</span><div><strong>Chatbot example</strong><small>Sample conversation</small></div></div><div class="solution-chat__messages"><p class="is-user">Can you help me qualify a new lead?</p><p>Yes. I can collect the project details and route qualified enquiries to your team.</p><p class="is-user">What information do you need?</p></div><div class="solution-chat__input">Type a message <span>Send</span></div><b>${label}</b></div>`;
+    if (index === 2) return `<div class="solution-product" aria-hidden="true"><div class="solution-product__sidebar"><span></span><span></span><span></span><span></span></div><div class="solution-product__canvas"><div class="solution-product__bar"><i></i><i></i><i></i></div><strong>Interface example</strong><div class="solution-product__cards"><span><small>Explore</small><b>Browse</b></span><span><small>Review</small><b>Details</b></span></div><div class="solution-product__chart"><i></i><i></i><i></i><i></i><i></i></div></div><b>${label}</b></div>`;
+    if (index === 3) return `<div class="solution-site" aria-hidden="true"><div class="solution-site__window"><div class="solution-site__nav"><strong>brand.</strong><span>Work&nbsp;&nbsp; Studio&nbsp;&nbsp; Contact</span></div><div class="solution-site__hero"><div><small>Digital studio</small><strong>Better products,<br>made clearly.</strong><span>View work</span></div><img src="/images/examples/website.jpg" alt="" loading="lazy"></div></div><b>${label}</b></div>`;
+    return `<div class="solution-automation" aria-hidden="true"><div class="solution-automation__flow"><span><i>+</i><b>New enquiry</b></span><em></em><span class="is-ai"><i>AI</i><b>Qualify</b></span><em></em><span><i>✓</i><b>Notify team</b></span></div><div class="solution-automation__log"><small>Example steps</small><p><i></i><span><b>Qualify lead</b><small>Illustrative step</small></span></p><p><i></i><span><b>Update CRM</b><small>Illustrative step</small></span></p></div><b>${label}</b></div>`;
   };
   panelList.innerHTML = solutionGroups.map((group, index) => `<div class="solutions__panel" role="tabpanel" id="solution-panel-${index}" aria-labelledby="solution-tab-${index}" ${index === 0 ? '' : 'hidden'}>
     <div><h3>${group.title}</h3><p>${group.summary}</p><ul class="solutions__links">${group.serviceIds.map((id) => `<li><a href="${serviceById[id].url}">${serviceById[id].name}</a></li>`).join('')}</ul><a class="button button--primary" href="${siteSettings.startProjectUrl}">Get a quote<span class="button__arrow" aria-hidden="true"></span></a></div>

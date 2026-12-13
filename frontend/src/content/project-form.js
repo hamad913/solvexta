@@ -1,7 +1,7 @@
 import { services } from './services.js';
 
 export const projectFormContent = Object.freeze({
-  title: 'Tell us about the work.',
+  title: 'Tell me about the work.',
   steps: [
     { title: 'Choose a service', button: 'Continue' },
     { title: 'Contact details', button: 'Continue' },
@@ -16,13 +16,13 @@ export const projectFormContent = Object.freeze({
   serviceSelectionLabel: 'Select one or more services',
   serviceDetailIntro: 'Answer the questions that are relevant to the services you selected.',
   thankYouHeading: 'Thank you',
-  thankYouMessage: 'Your project details were received. SOLVEXTA will review them and follow up to clarify scope.',
-  emailNotificationUnavailable: 'Your request was saved, but the email alert could not be sent. SOLVEXTA can still review it in the dashboard.',
+  thankYouMessage: 'Your project details were received. I will review them and follow up to clarify scope.',
+  emailNotificationUnavailable: 'Your request was saved, but the email alert could not be sent. I can still review it in the dashboard.',
   returnHome: 'Return home',
   reviewNote: 'Submitting this form saves your enquiry for review. Third-party costs and any project quotation are confirmed separately.',
   messages: {
     saveUnavailable: 'This browser could not save your draft. Keep this tab open while completing the form.',
-    errorMessage: 'We could not submit your enquiry. Please try again.',
+    errorMessage: 'Your enquiry could not be submitted. Please try again.',
     chooseRelatedService: 'Choose the closest service area to continue, or contact SOLVEXTA if you are unsure.',
   },
   fields: [

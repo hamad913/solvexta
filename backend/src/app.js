@@ -14,7 +14,15 @@ import { articleRoutes } from './routes/article-routes.js';
 
 export const app = express();
 app.disable('x-powered-by');
-app.use(helmet());
+const connectSources = ["'self'"];
+if (env.supabaseUrl) connectSources.push(new URL(env.supabaseUrl).origin);
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      'connect-src': connectSources,
+    },
+  },
+}));
 app.use(cors({ origin: env.frontendOrigins, methods: ['GET', 'POST', 'PATCH'], allowedHeaders: ['Content-Type', 'Authorization'] }));
 app.use(express.json({ limit: '64kb' }));
 app.use('/api', publicApiLimiter);

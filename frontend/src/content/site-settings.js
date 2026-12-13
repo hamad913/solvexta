@@ -1,9 +1,9 @@
 export const siteSettings = Object.freeze({
   companyName: 'SOLVEXTA',
   tagline: 'Built to solve.',
-  headline: 'We turn business challenges into intelligent digital solutions.',
+  headline: 'I turn business challenges into intelligent digital solutions.',
   headlineEmphasis: 'intelligent digital solutions',
-  supportingText: 'From AI automation and custom chatbots to websites and product design, Solvexta helps businesses save time, serve customers faster, and build better digital experiences.',
+  supportingText: 'From AI automation and custom chatbots to websites and product design, I help businesses save time, serve customers faster, and build better digital experiences.',
   markets: ['Saudi Arabia', 'United Arab Emirates', 'United States', 'International'],
   timeZone: 'Asia/Riyadh',
   timeLabel: 'Saudi Arabia time',
