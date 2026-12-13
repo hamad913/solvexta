@@ -3,7 +3,7 @@ import { workProjects as portfolioProjects } from './work-projects.js';
 const projectHues = {
   'product-recommendation-system': 222,
   'construction-cost-estimation-system': 165,
-  'custom-ai-chatbot': 270,
+  'ecommerce-rag-chatbot': 270,
   buildhive: 35,
 };
 const projectKindLabels = {
@@ -37,8 +37,8 @@ export const workProjects = portfolioProjects.map((project) => ({
   kind: projectKindLabels[project.kind] || 'Type pending confirmation',
   serviceIds: project.serviceIds,
   hue: projectHues[project.slug] || 220,
-  image: project.coverImage,
-  imageAlt: project.coverImageAlt,
+  image: project.artworkReference?.src || project.coverImage,
+  imageAlt: project.artworkReference?.alt || project.coverImageAlt,
   summary: project.summary,
 }));
 

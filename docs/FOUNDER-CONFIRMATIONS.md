@@ -23,12 +23,12 @@ The four case studies are confirmed as separate client engagements. Client names
 - Which locations and area ranges are supported by the implemented version.
 - The estimator's current evaluation and limitations.
 
-## Custom AI Chatbot
+## Ecommerce RAG Chatbot
 
-- Whether Groq and Llama 3.3 70B were actually configured and used.
-- Retrieval method, context handling, conversation memory, and fallback behavior.
-- Which knowledge-base entries and topics are in the version being shown.
-- Whether the chatbot was deployed, tested, or integrated into the wider application.
+- Confirm the founder's exact role and the implementation details beyond those visible in the supplied, founder-confirmed promotional artwork.
+- Confirm the chatbot's current status, year, any demo URL, and whether it is deployed.
+- Confirm the exact retrieval method, conversation memory, order/cart integrations, and fallback behavior.
+- Supply actual ecommerce chatbot screenshots; the supplied artwork is not a product screenshot.
 
 ## BuildHive Marketplace
 

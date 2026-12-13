@@ -48,10 +48,6 @@ export function initProjectDetail() {
   const renderGallery = (items) => items?.length
     ? `<div class="project-gallery">${items.map((image, index) => `<figure><button type="button" data-lightbox="${index}" aria-label="Open screenshot: ${escapeHtml(image.alt)}"><img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy"></button>${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ''}</figure>`).join('')}</div>`
     : '';
-  const renderArtworkReference = (artwork) => artwork
-    ? `<figure class="project-artwork-reference"><div class="project-artwork-reference__visual"><img src="${escapeHtml(artwork.src)}" alt="${escapeHtml(artwork.alt)}" loading="lazy"></div><figcaption><strong>Founder-supplied artwork · reference only</strong><p>${escapeHtml(artwork.caption)}</p></figcaption></figure>`
-    : '';
-
   const relatedProjects = workProjects.filter((item) => item.slug !== project.slug);
   const relatedMarkup = relatedProjects.length
     ? `<div class="project-related-grid">${relatedProjects.map((item) => `<a class="project-related-card" href="/work/${encodeURIComponent(item.slug)}.html">
@@ -133,7 +129,6 @@ export function initProjectDetail() {
     ${section('My contribution', project.role ? `<div class="project-contribution"><p class="eyebrow">Muhammad Hamad Qamar · Founder</p><p class="project-copy">${escapeHtml(project.role)}</p></div>` : '')}
     ${section('Documented project facts', renderFacts(project.verifiedFacts))}
     ${section('Honest notes', project.limitations ? `<p class="project-copy">${escapeHtml(project.limitations)}</p>` : '')}
-    ${section('Supplied artwork (not product screenshots)', renderArtworkReference(project.artworkReference))}
     ${section('What this project demonstrates', project.capabilities?.length ? `<ul class="project-capabilities">${project.capabilities.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '')}
     ${section('Screenshots', renderGallery(project.gallery))}
     ${section('Project links', externalLinks.length ? `<div class="project-links">${externalLinks.join('')}</div>` : '')}

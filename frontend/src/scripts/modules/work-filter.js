@@ -108,8 +108,9 @@ function readTopicFromHash() {
 function renderProjectCard(project) {
   const kindLabel = kindLabels[project.kind] || 'Type pending confirmation';
   const filterServiceIds = project.serviceIds.map((id) => id.replaceAll('_', '-'));
-  const cover = project.coverImage
-    ? `<img src="${project.coverImage}" alt="${project.coverImageAlt || project.name}" loading="lazy">`
+  const image = project.artworkReference || { src: project.coverImage, alt: project.coverImageAlt || project.name };
+  const cover = image.src
+    ? `<img src="${image.src}" alt="${image.alt}" loading="lazy">`
     : `<span class="project-cover-fallback"><strong>${project.name}</strong><small>Screenshots coming soon</small></span>`;
   return `<a class="work-card" data-work-card="${filterServiceIds.join(',')}" href="/work/${project.slug}.html" aria-label="${project.name}. ${kindLabel}. ${project.category}. ${project.summary}"><span class="work-card__visual work-card__visual--${project.slug}" aria-hidden="true">${cover}</span><span class="work-card__details"><span class="work-card__copy"><span class="badge">${kindLabel}</span><strong class="work-card__title">${project.name}</strong><span class="work-card__description">${project.summary}</span></span><span class="work-card__link">Explore project <span aria-hidden="true">↗</span></span></span></a>`;
 }
