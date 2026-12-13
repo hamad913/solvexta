@@ -1,4 +1,5 @@
 @import './base/tokens.css';
+@import '../../styles/components/loading.css';
 
 .admin-app { min-height: var(--admin-size-viewport); display: grid; grid-template-columns: var(--admin-size-sidebar) minmax(0, 1fr); background: var(--admin-color-canvas); color: var(--admin-color-ink); font-family: var(--admin-font); }
 .admin-app:not([data-authenticated="true"]) { display: block; }

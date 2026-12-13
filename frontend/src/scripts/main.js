@@ -14,7 +14,10 @@ import { initScrollReveal } from './modules/scroll-reveal.js';
 import { initCounters } from './modules/counter.js';
 import { initStandaloneHome } from './modules/standalone-home.js';
 import { initInsightsPage } from './modules/insights-page.js';
+import { initProjectDetail } from './modules/project-detail.js';
+import { initPageLoader } from './modules/loading-ui.js';
 
+initPageLoader();
 initNavigation();
 initHomeContent();
 initProjectEnquiryForm();
@@ -29,3 +32,4 @@ initCounters();
 initScrollReveal();
 initStandaloneHome();
 initInsightsPage();
+initProjectDetail();

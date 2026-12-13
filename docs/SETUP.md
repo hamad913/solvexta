@@ -19,6 +19,15 @@ Create a project and run these scripts in the Supabase SQL Editor, in order:
 
 For an existing project where migrations were already created before service-role grants were added, rerun migrations `001-create-core-tables.sql`, `002-create-article-submissions.sql`, and `003-admin-access.sql` in the Supabase SQL Editor. This restores the backend service role's table privileges.
 
+If the backend logs PostgreSQL error `42501` while saving an enquiry, the configured key lacks the required database privileges or is not a service-role key. Confirm `SUPABASE_SERVICE_ROLE_KEY` contains the Supabase secret/service-role key (not the publishable/anon key), then run:
+
+```sql
+grant usage on schema public to service_role;
+grant select, insert on table public.project_enquiries to service_role;
+```
+
+Restart the backend after changing its environment. Do not expose the service-role key in frontend variables.
+
 The article-submission table intentionally has no public RLS policies; public submissions and published-only reads go through the backend service-role client. Create the founder's account in Supabase Auth, then add that user to `admin_users` in the SQL Editor, replacing the example email:
 
 ```sql
@@ -39,7 +48,7 @@ For local development, `FRONTEND_ORIGIN` accepts comma-separated origins. Keep b
 
 ## Resend
 
-Set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `RESEND_TO_EMAIL`. If these values are absent, submissions remain saved but no email is claimed or sent.
+Set `RESEND_API_KEY` and a verified `RESEND_FROM_EMAIL`. `RESEND_TO_EMAIL` defaults to `hammadqamar913@gmail.com` and can be overridden. Requests are saved before email delivery is attempted; the API reports whether its email notification was accepted, and the forms warn if it was not.
 
 ## Chatbot
 

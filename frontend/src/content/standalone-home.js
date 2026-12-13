@@ -16,12 +16,10 @@ export const services = [
 ];
 
 export const workProjects = [
-  { slug: 'lead-follow-up', name: 'Lead follow-up automation', kind: 'Concept project', serviceIds: ['ai_automation'], hue: 222, image: '/images/examples/automation.jpg' },
-  { slug: 'support-chatbot', name: 'Customer support chatbot', kind: 'Concept project', serviceIds: ['custom_chatbots'], hue: 190, image: '/images/examples/chatbot.jpg' },
-  { slug: 'service-website', name: 'Service business website', kind: 'Concept project', serviceIds: ['web_development', 'ui_ux_design'], hue: 250, image: '/images/examples/website.jpg' },
-  { slug: 'analytics-dashboard', name: 'Analytics dashboard UI', kind: 'Concept project', serviceIds: ['ui_ux_design'], hue: 205, image: '/images/examples/dashboard.jpg' },
-  { slug: 'booking-bot', name: 'WhatsApp booking assistant', kind: 'Internal demo', serviceIds: ['custom_chatbots', 'ai_automation'], hue: 160, image: '/images/examples/chatbot.jpg' },
-  { slug: 'invoice-processing', name: 'Invoice processing workflow', kind: 'Concept project', serviceIds: ['ai_automation', 'web_development'], hue: 270, image: '/images/examples/automation.jpg' },
+  { slug: 'product-recommendation-system', name: 'Product Recommendation System', kind: 'Type pending confirmation', serviceIds: ['ai_automation', 'web_development'], hue: 222, image: '/images/gigs/01-product-recommendation-system.jpg' },
+  { slug: 'construction-cost-estimation-system', name: 'Construction Cost Estimation System', kind: 'Type pending confirmation', serviceIds: ['ai_automation', 'web_development'], hue: 270, image: '/images/gigs/02-construction-cost-estimation-system.jpg' },
+  { slug: 'ecommerce-rag-chatbot', name: 'RAG Chatbot for an Ecommerce Website', kind: 'Type pending confirmation', serviceIds: ['custom_chatbots', 'ai_automation'], hue: 190, image: '/images/gigs/03-ecommerce-rag-chatbot.jpg' },
+  { slug: 'buildhive', name: 'BuildHive', kind: 'Type pending confirmation', serviceIds: ['web_development', 'ui_ux_design'], hue: 250, image: '/images/gigs/04-buildhive.jpg' },
 ];
 
 export const solutionGroups = [

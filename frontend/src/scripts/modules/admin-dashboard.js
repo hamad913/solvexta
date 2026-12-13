@@ -2,6 +2,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { adminLabels as labels } from '../../admin/content/admin-labels.js';
 import { frontendConfig } from '../config/frontend-config.js';
+import { createLoadingIndicator } from './loading-ui.js';
 
 const SECTION_CONFIG = Object.freeze({
   enquiries: {
@@ -96,7 +97,7 @@ function createShell(root) {
             </div>
           </section>`).join('')}
         <section class="admin-panel" data-admin-panel="work-projects" hidden>
-          <div class="admin-card"><div class="admin-panel__heading"><h2>${labels.workProjects}</h2></div><p>${labels.workProjectsDescription}</p></div>
+          <div class="admin-card"><div class="admin-panel__heading"><h2>${labels.workProjects}</h2></div><p>${labels.workProjectsDescription}</p><p class="admin-warning"><strong>Needs confirmation:</strong> kind, status, role, links, tech stack, and gallery fields must be reviewed before publishing. Projects with unresolved confirmation fields are not represented as verified work.</p></div>
         </section>
         <section class="admin-panel" data-admin-panel="settings" hidden>
           <div class="admin-card"><div class="admin-panel__heading"><h2>${labels.settings}</h2></div><p>${labels.settingsDescription}</p></div>
@@ -181,10 +182,7 @@ function createArticleCard(submission, reviewArticle) {
 }
 
 function renderLoading(container) {
-  container.replaceChildren();
-  for (let index = 0; index < 3; index += 1) {
-    container.append(textElement('div', '', `admin-skeleton${index === 0 ? ' admin-skeleton--short' : ''}`));
-  }
+  container.replaceChildren(createLoadingIndicator(labels.loading));
 }
 
 function renderEmpty(container, message) {
@@ -276,9 +274,7 @@ function renderStats(root, results) {
     card.className = 'admin-stat';
     card.append(textElement('span', label, 'admin-stat__label'));
     if (result.status === 'pending') {
-      const skeleton = textElement('span', '', 'admin-skeleton admin-skeleton--count');
-      skeleton.setAttribute('aria-label', labels.loading);
-      card.append(skeleton);
+      card.append(createLoadingIndicator(labels.loading, 'brand-loader--compact'));
     } else {
       const count = result.status === 'fulfilled' ? String(result.value.length) : labels.unavailable;
       card.append(textElement('strong', count, 'admin-stat__value'));
@@ -319,9 +315,10 @@ export function initAdminDashboard() {
   let isExpiringSession = false;
   let sessionInvalidated = false;
 
-  function setNotice(message) {
-    status.textContent = message;
-    loginStatus.textContent = message;
+  function setNotice(message, loading = false) {
+    [status, loginStatus].forEach((element) => {
+      element.replaceChildren(loading ? createLoadingIndicator(message) : document.createTextNode(message));
+    });
   }
 
   if (!supabaseUrl || !supabaseAnonKey) {
@@ -464,7 +461,7 @@ export function initAdminDashboard() {
 
   async function reviewArticle(submission, decision, actions) {
     actions.querySelectorAll('button').forEach((button) => { button.disabled = true; });
-    setNotice(labels.savingDecision);
+    setNotice(labels.savingDecision, true);
     try {
       await adminRequest(`/api/admin/articles/${encodeURIComponent(submission.id)}`, {
         method: 'PATCH',
@@ -490,7 +487,7 @@ export function initAdminDashboard() {
     loginPanel.hidden = true;
     workspace.hidden = false;
     identity.textContent = session.user.email || labels.brand;
-    setNotice(labels.loadingDashboard);
+    setNotice(labels.loadingDashboard, true);
     for (const name of Object.keys(SECTION_CONFIG)) renderLoading(root.querySelector(`[data-admin-list="${name}"]`));
     renderLoading(root.querySelector('[data-admin-overview]'));
     await Promise.all(Object.keys(SECTION_CONFIG).map(loadSection));
@@ -504,7 +501,11 @@ export function initAdminDashboard() {
 
   loginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    setNotice(labels.signingIn);
+    const submitButton = loginForm.querySelector('[type="submit"]');
+    const idleLabel = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.replaceChildren(createLoadingIndicator(labels.signingIn));
+    setNotice(labels.signingIn, true);
     const formData = new FormData(loginForm);
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -519,6 +520,9 @@ export function initAdminDashboard() {
     } catch (error) {
       console.error(labels.signInLog, error);
       setNotice(labels.signInFailed);
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = idleLabel;
     }
   });
 

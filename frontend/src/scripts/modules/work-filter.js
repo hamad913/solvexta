@@ -3,6 +3,14 @@ import { services } from '../../content/services.js';
 import { workProjects } from '../../content/work-projects.js';
 import { homeContent } from '../../content/site-content.js';
 
+const kindLabels = Object.freeze({
+  client_project: 'Client project',
+  own_project: 'Founder-built product',
+  academic_project: 'Academic project',
+  internal_demo: 'Internal demo',
+  concept_project: 'Concept',
+});
+
 const ALL_PROJECTS_FILTER = 'all';
 const WORK_HASH_PREFIX = '#topic=';
 
@@ -98,11 +106,19 @@ function readTopicFromHash() {
 }
 
 function renderProjectCard(project) {
-  return `<a class="work-card" data-work-card="${project.serviceIds.join(',')}" href="/work/${project.slug}.html" aria-label="${project.name}. ${project.label}. ${project.category}. ${project.description}"><span class="work-card__visual work-card__visual--${project.slug}" aria-hidden="true"><span class="preview-window"><span class="preview-window__bar"><i></i><i></i><i></i></span><span class="preview-window__content"><i></i><i></i><i></i></span></span><span class="work-card__visual-label">${project.category}</span><span class="work-card__arrow">↗</span></span><span class="work-card__details"><span class="work-card__copy"><span class="badge">${project.label}</span><strong class="work-card__title">${project.name}</strong><span class="work-card__description">${project.description}</span></span><span class="work-card__link">Explore concept <span aria-hidden="true">↗</span></span></span></a>`;
+  const kindLabel = kindLabels[project.kind] || 'Type pending confirmation';
+  const cover = project.coverImage
+    ? `<img src="${project.coverImage}" alt="${project.coverImageAlt || project.name}" loading="lazy">`
+    : `<span class="project-cover-fallback"><strong>${project.name}</strong><small>Screenshots coming soon</small></span>`;
+  return `<a class="work-card" data-work-card="${project.serviceIds.join(',')}" href="/work/${project.slug}.html" aria-label="${project.name}. ${kindLabel}. ${project.category}. ${project.summary}"><span class="work-card__visual work-card__visual--${project.slug}" aria-hidden="true">${cover}</span><span class="work-card__details"><span class="work-card__copy"><span class="badge">${kindLabel}</span><strong class="work-card__title">${project.name}</strong><span class="work-card__description">${project.summary}</span></span><span class="work-card__link">Explore project <span aria-hidden="true">↗</span></span></span></a>`;
 }
 
 function renderWorkStrip(root) {
-  const workItems = workProjects.map((project) => `<a class="work-strip__item" href="/work/${project.slug}.html"><span class="work-strip__visual work-card__visual--${project.slug}" aria-hidden="true"><span class="preview-window"><span class="preview-window__bar"><i></i><i></i><i></i></span><span class="preview-window__content"><i></i><i></i><i></i></span></span></span><strong>${project.name}</strong><span>${project.category} · ${project.label}</span></a>`).join('');
-  const repeatedItems = workProjects.map((project) => `<a class="work-strip__item" href="/work/${project.slug}.html" tabindex="-1"><span class="work-strip__visual work-card__visual--${project.slug}" aria-hidden="true"><span class="preview-window"><span class="preview-window__bar"><i></i><i></i><i></i></span><span class="preview-window__content"><i></i><i></i><i></i></span></span></span><strong>${project.name}</strong><span>${project.category} · ${project.label}</span></a>`).join('');
+  const itemMarkup = (project, repeated = false) => {
+    const kindLabel = kindLabels[project.kind] || 'Type pending confirmation';
+    return `<a class="work-strip__item" href="/work/${project.slug}.html"${repeated ? ' tabindex="-1"' : ''}><span class="work-strip__visual" aria-hidden="true"><strong>${project.name}</strong><small>Screenshots coming soon</small></span><strong>${project.name}</strong><span>${project.category} · ${kindLabel}</span></a>`;
+  };
+  const workItems = workProjects.map((project) => itemMarkup(project)).join('');
+  const repeatedItems = workProjects.map((project) => itemMarkup(project, true)).join('');
   root.innerHTML = `<div class="work-strip__track"><div class="work-strip__group">${workItems}</div><div class="work-strip__group" aria-hidden="true">${repeatedItems}</div></div>`;
 }

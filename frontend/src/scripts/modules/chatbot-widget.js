@@ -1,6 +1,7 @@
 // Renders the chatbot only when explicitly enabled and uses the backend API.
 import { frontendConfig } from '../config/frontend-config.js';
 import { sendChatbotMessage } from '../services/api-client.js';
+import { createLoadingIndicator } from './loading-ui.js';
 
 export function initChatbotWidget() {
   const root = document.querySelector('[data-chatbot-root]');
@@ -17,7 +18,14 @@ export function initChatbotWidget() {
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submitButton = form.querySelector('[type="submit"]');
+    if (submitButton.disabled) return;
     const formData = new FormData(form);
+    const pending = document.createElement('p');
+    pending.append(createLoadingIndicator('Thinking…'));
+    messages.append(pending);
+    messages.setAttribute('aria-busy', 'true');
+    submitButton.disabled = true;
     try {
       const result = await sendChatbotMessage({ message: formData.get('message') });
       const paragraph = document.createElement('p');
@@ -28,6 +36,10 @@ export function initChatbotWidget() {
       const paragraph = document.createElement('p');
       paragraph.textContent = error instanceof Error ? error.message : 'Unable to answer right now.';
       messages.append(paragraph);
+    } finally {
+      pending.remove();
+      messages.setAttribute('aria-busy', 'false');
+      submitButton.disabled = false;
     }
   });
 }

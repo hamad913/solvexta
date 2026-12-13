@@ -3,6 +3,7 @@ import {
   getPublishedArticles,
   submitArticleSubmission,
 } from '../services/api-client.js';
+import { createLoadingIndicator } from './loading-ui.js';
 
 function createArticleCard(article, index) {
   const card = document.createElement('a');
@@ -49,6 +50,7 @@ function createArticleCard(article, index) {
 }
 
 async function renderPublishedArticles(root, status) {
+  status.replaceChildren(createLoadingIndicator('Loading community articles…'));
   try {
     const { articles } = await getPublishedArticles();
     root.replaceChildren();
@@ -72,6 +74,7 @@ async function renderCommunityArticle(root) {
     return;
   }
 
+  status.replaceChildren(createLoadingIndicator('Loading article…'));
   try {
     const { article } = await getPublishedArticle(slug);
     root.querySelector('[data-community-article-category]').textContent = 'Community article';
@@ -101,11 +104,13 @@ async function renderCommunityArticle(root) {
 function initSubmissionForm(form) {
   const status = form.querySelector('[data-submission-status]');
   const submitButton = form.querySelector('button[type="submit"]');
+  const idleMarkup = submitButton.innerHTML;
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     submitButton.disabled = true;
-    status.textContent = 'Submitting your article for review…';
+    submitButton.replaceChildren(createLoadingIndicator('Submitting your article…'));
+    status.textContent = '';
     const payload = Object.fromEntries(new FormData(form));
     payload.publicationConsent = form.elements.publicationConsent.checked;
 
@@ -117,6 +122,7 @@ function initSubmissionForm(form) {
       status.textContent = error.message || 'Your article could not be submitted. Please try again.';
     } finally {
       submitButton.disabled = false;
+      submitButton.innerHTML = idleMarkup;
     }
   });
 }

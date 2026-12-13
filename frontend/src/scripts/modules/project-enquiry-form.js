@@ -4,6 +4,7 @@ import { projectEnquirySchema } from '../../../../shared/schemas/project-enquiry
 import { services } from '../../content/services.js';
 import { projectFormContent } from '../../content/project-form.js';
 import { quickEnquirySettings } from '../../content/quick-enquiry.js';
+import { createLoadingIndicator } from './loading-ui.js';
 
 const EMPTY_DRAFT = Object.freeze({ selectedServiceIds: [], values: {}, step: 0 });
 
@@ -256,16 +257,16 @@ export function initProjectEnquiryForm() {
     isSubmitting = true;
     const submitButton = form.querySelector('[data-submit-button]');
     submitButton.disabled = true;
-    submitButton.textContent = projectFormContent.loading;
+    submitButton.replaceChildren(createLoadingIndicator(projectFormContent.loading));
     status.textContent = '';
     try {
-      await submitProjectEnquiry(validation.data);
+      const result = await submitProjectEnquiry(validation.data);
       try {
         window.sessionStorage.removeItem(quickEnquirySettings.sessionKey);
       } catch {
         status.textContent = projectFormContent.messages.saveUnavailable;
       }
-      renderSuccess();
+      renderSuccess(result.emailSent);
     } catch (error) {
       status.textContent = error instanceof Error ? error.message : projectFormContent.messages.errorMessage;
       submitButton.disabled = false;
@@ -275,7 +276,7 @@ export function initProjectEnquiryForm() {
     }
   });
 
-  function renderSuccess() {
+  function renderSuccess(emailSent) {
     form.replaceChildren();
     const heading = document.createElement('h2');
     heading.textContent = projectFormContent.thankYouHeading;
@@ -285,7 +286,14 @@ export function initProjectEnquiryForm() {
     returnLink.className = 'button button--primary';
     returnLink.href = '/';
     returnLink.textContent = projectFormContent.returnHome;
-    form.append(heading, message, returnLink);
+    form.append(heading, message);
+    if (!emailSent) {
+      const emailWarning = document.createElement('p');
+      emailWarning.className = 'form-status';
+      emailWarning.textContent = projectFormContent.emailNotificationUnavailable;
+      form.append(emailWarning);
+    }
+    form.append(returnLink);
     heading.focus();
   }
 

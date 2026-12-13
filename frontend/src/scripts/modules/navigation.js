@@ -103,7 +103,7 @@ export function initNavigation() {
     const featuredProject = workProjects[0];
     if (featuredMenu && featuredProject) {
       featuredMenu.href = `/work/${featuredProject.slug}.html`;
-      featuredMenu.innerHTML = `<span class="mega-menu__kicker">Concept project</span><strong>${featuredProject.name}</strong><span>${featuredProject.description}</span><span class="mega-menu__featured-link">Explore the concept ↗</span>`;
+      featuredMenu.innerHTML = `<span class="mega-menu__kicker">Selected work</span><strong>${featuredProject.name}</strong><span>${featuredProject.summary}</span><span class="mega-menu__featured-link">Explore the project ↗</span>`;
     }
   }
 

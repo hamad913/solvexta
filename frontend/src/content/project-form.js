@@ -17,6 +17,7 @@ export const projectFormContent = Object.freeze({
   serviceDetailIntro: 'Answer the questions that are relevant to the services you selected.',
   thankYouHeading: 'Thank you',
   thankYouMessage: 'Your project details were received. SOLVEXTA will review them and follow up to clarify scope.',
+  emailNotificationUnavailable: 'Your request was saved, but the email alert could not be sent. SOLVEXTA can still review it in the dashboard.',
   returnHome: 'Return home',
   reviewNote: 'Submitting this form saves your enquiry for review. Third-party costs and any project quotation are confirmed separately.',
   messages: {

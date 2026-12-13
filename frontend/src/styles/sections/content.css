@@ -20,8 +20,15 @@
   background: #dfe8ff;
   color: var(--color-navy);
 }
-.work-card__visual--workflow-demo { background: #e4ecff; }
-.work-card__visual--dashboard-demo { background: #dcefe9; }
+.work-card__visual > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.work-card__visual--product-recommendation-system { background: #e4ecff; }
+.work-card__visual--construction-cost-estimation-system { background: #dcefe9; }
+.work-card__visual--ecommerce-rag-chatbot { background: #e6edf7; }
+.work-card__visual--buildhive { background: #e8e1d5; }
+.project-cover-fallback { min-height: 220px; display: grid; place-content: center; text-align: center; gap: 0.75rem; padding: 2rem; background: #eef2f7; }
+.project-cover-fallback strong { max-width: 18ch; font-size: clamp(1.5rem, 3vw, 3rem); }
+.project-cover-fallback small { text-transform: uppercase; letter-spacing: 0.12em; }
+.project-detail__cover { display: block; width: 100%; max-height: 620px; margin-block-start: 2rem; border-radius: 1rem; object-fit: contain; background: #0b1322; }
 .preview-window {
   width: 72%;
   min-height: 62%;

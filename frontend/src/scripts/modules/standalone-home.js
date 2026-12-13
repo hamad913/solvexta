@@ -278,7 +278,7 @@ function initBookingDialog() {
 function initProjectStrip() {
   const track = $('[data-marquee-track]');
   if (!track) return;
-  const card = (project) => `<li class="strip-card"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.name} example" loading="lazy"></div><p>${project.name} (${project.kind.toLowerCase()})</p></li>`;
+  const card = (project) => `<li class="strip-card"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.name} gig cover artwork" loading="lazy"></div><p>${project.name} · ${project.kind}</p></li>`;
   const cards = workProjects.map(card).join('');
   track.innerHTML = cards + cards;
   $$('[data-hue]', track).forEach((element) => element.style.setProperty('--hue', element.dataset.hue));
@@ -293,7 +293,7 @@ function initWorkGallery() {
   const emptyMessage = $('[data-work-empty]');
   filters.innerHTML = [{ id: 'all', name: 'All' }, ...services].map((service) => `<button class="chip" type="button" data-filter="${service.id}" aria-pressed="${service.id === 'all'}">${service.name}</button>`).join('');
   list.innerHTML = workProjects.map((project) => `<li class="work-card" data-services="${project.serviceIds.join(' ')}">
-    <a class="work-card__link" href="#work"><div class="work-card__media"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.name} example" loading="lazy"></div></div>
+    <a class="work-card__link" href="/work/${project.slug}.html"><div class="work-card__media"><div class="project-visual" data-hue="${project.hue}"><img src="${project.image}" alt="${project.name} gig cover artwork" loading="lazy"></div></div>
     <div><h3 class="work-card__title">${project.name}</h3><div class="work-card__tags"><span class="tag">${project.kind}</span>${project.serviceIds.map((id) => `<span class="tag">${serviceById[id].name}</span>`).join('')}</div></div></a></li>`).join('');
   $$('[data-hue]', list).forEach((element) => element.style.setProperty('--hue', element.dataset.hue));
   const cards = $$('.work-card', list);

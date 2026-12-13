@@ -1,6 +1,7 @@
 // Handles the contact form and honest server response states.
 import { submitContactMessage } from '../services/api-client.js';
 import { contactMessageSchema } from '../../../../shared/schemas/contact-message.schema.js';
+import { createLoadingIndicator } from './loading-ui.js';
 
 export function initContactForm() {
   const form = document.querySelector('[data-contact-form]');
@@ -23,15 +24,20 @@ export function initContactForm() {
       return;
     }
     const submitButton = form.querySelector('[type="submit"]');
+    const idleLabel = submitButton.textContent;
     submitButton.disabled = true;
+    submitButton.replaceChildren(createLoadingIndicator('Sending…'));
     try {
-      await submitContactMessage(validation.data);
+      const result = await submitContactMessage(validation.data);
       form.reset();
-      status.textContent = 'Your message was received.';
+      status.textContent = result.emailSent
+        ? 'Your message was received.'
+        : 'Your message was saved, but the email alert could not be sent. SOLVEXTA can still review it in the dashboard.';
     } catch (error) {
       status.textContent = error instanceof Error ? error.message : 'Your message could not be sent. Please try again.';
     } finally {
       submitButton.disabled = false;
+      submitButton.textContent = idleLabel;
     }
   });
 }

@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .facts__value { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .facts__label { color: var(--color-muted); font-size: var(--fs-small); }
 
-.project-visual { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-m); background: linear-gradient(135deg, hsl(var(--hue) 75% 94%), hsl(calc(var(--hue) + 30) 80% 83%)); transition: transform .7s var(--ease); }
+.project-visual { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-m); background: linear-gradient(135deg, hsl(var(--hue) 75% 94%), hsl(calc(var(--hue) + 30) 80% 83%)); transition: transform .7s var(--ease); }
 .project-visual::before { content: ""; position: absolute; inset: 14% 12%; border-radius: 10px; background: rgba(255, 255, 255, .88); box-shadow: var(--shadow-card); }
 .project-visual::after { content: ""; position: absolute; inset: 28% 40% auto 22%; height: 8px; border-radius: 4px; background: hsl(var(--hue) 75% 52%); box-shadow: 0 22px 0 -1px hsl(var(--hue) 30% 86%), 0 42px 0 -1px hsl(var(--hue) 30% 86%); }
 .strip { margin-block: var(--space-6) 0; }
@@ -738,8 +738,9 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: saturate(.82) contrast(.96);
+  object-fit: contain;
+  filter: none;
+  background: #0b1528;
 }
 
 .project-visual::before,

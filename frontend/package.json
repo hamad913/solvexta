@@ -5,7 +5,7 @@
   "main": "src/scripts/main.js",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build && node ../scripts/copy-built-pages.js",
+    "build": "node ../scripts/check-published-content.js && vite build && node ../scripts/copy-built-pages.js",
     "preview": "vite preview",
     "lint": "eslint src/scripts src/content vite.config.js"
   },

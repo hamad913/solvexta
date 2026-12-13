@@ -5,7 +5,12 @@ export function errorHandler(error, request, response, next) {
   const code = typeof error.code === 'string' && /^[A-Z0-9_-]{2,40}$/i.test(error.code)
     ? error.code
     : 'INTERNAL_SERVER_ERROR';
-  const causeMessage = error.cause instanceof Error ? error.cause.message : undefined;
+  const cause = error.cause;
+  const causeMessage = cause instanceof Error
+    ? cause.message
+    : cause && typeof cause === 'object' && typeof cause.message === 'string'
+      ? cause.message
+      : undefined;
   console.error('[api error]', {
     method: request.method,
     path: request.path,

@@ -15,7 +15,7 @@ export const env = Object.freeze({
   supabaseServiceRoleKey: readEnvironment('SUPABASE_SERVICE_ROLE_KEY', ''),
   resendApiKey: readEnvironment('RESEND_API_KEY', ''),
   resendFromEmail: readEnvironment('RESEND_FROM_EMAIL', ''),
-  resendToEmail: readEnvironment('RESEND_TO_EMAIL', ''),
+  resendToEmail: readEnvironment('RESEND_TO_EMAIL', 'hammadqamar913@gmail.com'),
   llmApiKey: readEnvironment('LLM_API_KEY', ''),
   llmModel: readEnvironment('LLM_MODEL', 'gpt-4o-mini'),
 });
